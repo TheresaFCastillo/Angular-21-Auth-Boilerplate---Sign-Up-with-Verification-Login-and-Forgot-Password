@@ -1,0 +1,12 @@
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <h1>Hi {{account?.firstName}}!</h1>
+            <p>You're logged in with Angular 21 &amp; JWT!!</p>
+            <p>Your role is: <strong>{{account?.role}}</strong></p>
+            <p *ngIf="account?.role === 'Admin'">
+                <a routerLink="/admin">Admin area</a>
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { AuthGuard } from '@app/_helpers';
+import { Role } from '@app/_models';
+
+const routes: Routes = [
+    {
+        path: '',
+        canActivate: [AuthGuard],
+        loadChildren: () => import('./home/home.module').then(m => m.HomeModule)
+    },
+    {
+        path: 'profile',
+        canActivate: [AuthGuard],
+        loadChildren: () => import('./profile/profile.module').then(m => m.ProfileModule)
+    },
+    {
+        path: 'admin',
+        canActivate: [AuthGuard],
+        data: { roles: [Role.Admin] },
+        loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule)
+    },
+    {
+        path: 'account',
+        loadChildren: () => import('./account/account.module').then(m => m.AccountModule)
+    },
+    // Fallback redirect
+    { path: '**', redirectTo: '' }
+];
+
+@NgModule({
+    imports: [RouterModule.forRoot(routes)],
+    exports: [RouterModule]
+})
+export class AppRoutingModule {}

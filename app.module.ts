@@ -1,0 +1,7 @@
+<div>
+    <h4>My Profile</h4>
+    <p><strong>Name: </strong>{{account?.title}} {{account?.firstName}} {{account?.lastName}}</p>
+    <p><strong>Email: </strong>{{account?.email}}</p>
+    <p><strong>Role: </strong>{{account?.role}}</p>
+    <a routerLink="/profile/update" class="btn btn-primary">Update Profile</a>
+</div>
